@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>دعوت‌نامه مراسم عزاداری ایام شهادت امام هادی علیه‌السلام</title>
+
+  <!-- فونت‌های گوگل: Vazirmatn برای متون فارسی و Amiri برای بسم‌الله و حدیث -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            velvet: '#0a0a0c',
+            velvetCard: '#111115',
+            gold: '#d4af37',
+            goldLight: '#f3e5ab',
+            goldDark: '#9c781d',
+          },
+          fontFamily: {
+            sans: ['Vazirmatn', 'sans-serif'],
+            calligraphy: ['Amiri', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* پس‌زمینه مشکی زغالی مخملی */
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #0a0a0c;
+      color: #f5efe0;
+      font-family: 'Vazirmatn', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .velvet-bg {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.11) 0%, rgba(10, 10, 12, 0) 52%),
+        radial-gradient(circle at 50% 100%, rgba(156, 120, 29, 0.08) 0%, rgba(10, 10, 12, 0) 55%),
+        #0a0a0c;
+    }
+
+    /* افکت درخشش طلایی متالیک روی عناوین اصلی */
+    .gold-shimmer {
+      background: linear-gradient(
+        110deg,
+        #b88c24 0%,
+        #f3e5ab 36%,
+        #fff7d6 50%,
+        #d4af37 68%,
+        #b88c24 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 7s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+
+    /* قاب لوکس دوخطه طلایی با عمق مخملی */
+    .ornate-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(20, 20, 25, 0.94) 0%, rgba(11, 11, 14, 0.98) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      box-shadow:
+        0 26px 70px rgba(0, 0, 0, 0.9),
+        inset 0 0 50px rgba(212, 175, 55, 0.045);
+    }
+
+    /* خط دوم ظریف داخلی قاب */
+    .ornate-inner-frame {
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 1.45rem;
+      pointer-events: none;
+    }
+
+    /* انیمیشن ورود تدریجی بخش‌های کارت اصلی */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-opened .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: 0.10s; }
+    .delay-2 { transition-delay: 0.22s; }
+    .delay-3 { transition-delay: 0.34s; }
+    .delay-4 { transition-delay: 0.46s; }
+    .delay-5 { transition-delay: 0.58s; }
+    .delay-6 { transition-delay: 0.70s; }
+    .delay-7 { transition-delay: 0.82s; }
+
+    /* محو شدن نرم صفحه ورود */
+    #welcome-overlay {
+      transition: opacity 0.85s ease, transform 0.85s ease, visibility 0.85s ease;
+    }
+
+    #welcome-overlay.hidden-overlay {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* باکس‌های داخلی شیشه‌ای */
+    .glass-box {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      backdrop-filter: blur(8px);
+    }
+
+    /* موج صوتی متحرک */
+    .wave-bar {
+      width: 2.5px;
+      background: linear-gradient(to top, #9c781d, #f3e5ab);
+      border-radius: 999px;
+      height: 5px;
+      transition: height 0.2s ease;
+    }
+
+    .audio-playing .wave-bar:nth-child(1) { animation: wave 1.05s ease-in-out infinite 0.0s; }
+    .audio-playing .wave-bar:nth-child(2) { animation: wave 0.85s ease-in-out infinite 0.18s; }
+    .audio-playing .wave-bar:nth-child(3) { animation: wave 1.15s ease-in-out infinite 0.35s; }
+    .audio-playing .wave-bar:nth-child(4) { animation: wave 0.95s ease-in-out infinite 0.12s; }
+
+    @keyframes wave {
+      0%, 100% { height: 5px; }
+      50% { height: 15px; }
+    }
+
+    /* اسکرول‌بار ظریف */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0a0c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="velvet-bg min-h-screen relative selection:bg-gold/30 selection:text-goldLight">
+
+  <!-- تعاریف SVG مشترک برای گوشواره‌های اسلیمی و تزیین خطی طلایی -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <!-- گوشواره اسلیمی تذهیب (طراحی‌شده برای گوشه بالا-راست، قابل قرینه‌سازی برای هر ۴ گوشه) -->
+      <g id="corner-arabesque">
+        <path d="M84 4 H24 C12.95 4 4 12.95 4 24 V84" stroke="#d4af37" stroke-width="1.3" fill="none" opacity="0.88" />
+        <path d="M72 10 H26 C17.16 10 10 17.16 10 26 V72" stroke="#f3e5ab" stroke-width="0.75" fill="none" opacity="0.65" />
+        <!-- برگ و پیچک اسلیمی گوشه -->
+        <path d="M15 15 C24 15 30 18 35 12 C28 19 25 26 15 15 Z" fill="#d4af37" opacity="0.75" />
+        <path d="M15 15 C15 24 18 30 12 35 C19 28 26 25 15 15 Z" fill="#d4af37" opacity="0.75" />
+        <path d="M15 15 C23 23 30 23 34 34 C23 30 23 23 15 15 Z" fill="#f3e5ab" opacity="0.55" />
+        <circle cx="15" cy="15" r="2.2" fill="#f3e5ab" />
+        <circle cx="48" cy="10" r="1.3" fill="#d4af37" opacity="0.8" />
+        <circle cx="10" cy="48" r="1.3" fill="#d4af37" opacity="0.8" />
+        <path d="M56 4 L62 10 L56 10 Z" fill="#d4af37" opacity="0.5" />
+        <path d="M4 56 L10 62 L10 56 Z" fill="#d4af37" opacity="0.5" />
+      </g>
+
+      <!-- خط تزیینی افقی ظریف -->
+      <g id="gold-flourish">
+        <line x1="0" y1="10" x2="86" y2="10" stroke="url(#flourishGradL)" stroke-width="1" />
+        <line x1="134" y1="10" x2="220" y2="10" stroke="url(#flourishGradR)" stroke-width="1" />
+        <path d="M110 3 L118 10 L110 17 L102 10 Z" fill="none" stroke="#d4af37" stroke-width="1.1" />
+        <circle cx="110" cy="10" r="2.1" fill="#f3e5ab" />
+        <circle cx="94" cy="10" r="1.3" fill="#d4af37" opacity="0.8" />
+        <circle cx="126" cy="10" r="1.3" fill="#d4af37" opacity="0.8" />
+      </g>
+      <linearGradient id="flourishGradL" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#d4af37" stop-opacity="0" />
+        <stop offset="100%" stop-color="#d4af37" stop-opacity="0.85" />
+      </linearGradient>
+      <linearGradient id="flourishGradR" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#d4af37" stop-opacity="0.85" />
+        <stop offset="100%" stop-color="#d4af37" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- بوم ذرات نورانی طلایی آرام در پس‌زمینه -->
+  <canvas id="particles-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- فایل صوتی مداحی (برای انتشار نهایی فایل مداحی را با نام madahi.mp3 کنار این فایل قرار دهید) -->
+  <audio id="madahiAudio" src="madahi.mp3" loop preload="auto"></audio>
+
+  <!-- نوار کنترل صوتی ظریف و شناور در بالای صفحه -->
+  <div id="audio-controls" class="fixed top-3.5 left-3.5 z-40 flex items-center gap-1.5 opacity-0 pointer-events-none transition-opacity duration-700">
+    <!-- پخش / توقف -->
+    <button
+      id="audio-toggle-btn"
+      type="button"
+      aria-label="پخش یا توقف صوت"
+      class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-velvetCard/90 backdrop-blur-md border border-gold/40 text-goldLight shadow-lg hover:border-gold transition active:scale-95"
+    >
+      <div id="wave-indicator" class="flex items-end gap-0.5 h-3.5">
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+      </div>
+      <span id="audio-status-text" class="text-[11px] font-medium">پخش</span>
+    </button>
+
+    <!-- قطع / وصل صدا (Mute/Unmute) -->
+    <button
+      id="mute-toggle-btn"
+      type="button"
+      aria-label="قطع یا وصل صدا"
+      title="قطع / وصل صدا"
+      class="w-8 h-8 rounded-full bg-velvetCard/90 backdrop-blur-md border border-gold/30 text-goldLight flex items-center justify-center hover:border-gold transition active:scale-95"
+    >
+      <svg id="icon-unmuted" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+      </svg>
+      <svg id="icon-muted" class="w-4 h-4 hidden text-stone-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+      </svg>
+    </button>
+
+    <!-- دکمه ظریف تست فایل مداحی محلی -->
+    <button
+      id="custom-audio-btn"
+      type="button"
+      title="انتخاب فایل مداحی از گوشی یا سیستم برای پیش‌نمایش"
+      class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-velvetCard/85 backdrop-blur-md border border-gold/25 text-goldLight/85 hover:text-goldLight hover:border-gold/60 text-[11px] transition active:scale-95"
+    >
+      <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+      </svg>
+      <span>تست فایل مداحی</span>
+    </button>
+    <input id="custom-audio-input" type="file" accept="audio/*" class="hidden" />
+  </div>
+
+  <!-- صفحه ورود ساده، موقر و با قاب اسلیمی طلایی -->
+  <div id="welcome-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-5 bg-velvet">
+    <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.12) 0%, rgba(10, 10, 12, 0.97) 68%);"></div>
+
+    <div class="ornate-card w-full max-w-[390px] rounded-[1.85rem] px-7 py-12 text-center overflow-hidden">
+      <div class="ornate-inner-frame"></div>
+
+      <!-- چهار گوشواره اسلیمی طلایی -->
+      <svg class="absolute top-2.5 right-2.5 w-16 h-16 pointer-events-none -scale-x-100" viewBox="0 0 90 90">
+        <use href="#corner-arabesque" />
+      </svg>
+      <svg class="absolute top-2.5 left-2.5 w-16 h-16 pointer-events-none" viewBox="0 0 90 90">
+        <use href="#corner-arabesque" />
+      </svg>
+      <svg class="absolute bottom-2.5 right-2.5 w-16 h-16 pointer-events-none scale-x-[-1] scale-y-[-1]" viewBox="0 0 90 90">
+        <use href="#corner-arabesque" />
+      </svg>
+      <svg class="absolute bottom-2.5 left-2.5 w-16 h-16 pointer-events-none -scale-y-100" viewBox="0 0 90 90">
+        <use href="#corner-arabesque" />
+      </svg>
+
+      <div class="relative z-10 flex flex-col items-center">
+        <!-- تزیین خطی طلایی بالا -->
+        <svg class="w-48 h-5 mb-4" viewBox="0 0 220 20">
+          <use href="#gold-flourish" />
+        </svg>
+
+        <!-- بسم‌الله ساده و خوش‌خط -->
+        <p class="font-calligraphy text-goldLight text-2xl sm:text-[26px] leading-relaxed mb-4">
+          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        </p>
+
+        <!-- تزیین خطی طلایی پایین بسم‌الله -->
+        <svg class="w-48 h-5 mb-7" viewBox="0 0 220 20">
+          <use href="#gold-flourish" />
+        </svg>
+
+        <!-- عنوان مراسم -->
+        <p class="text-sm sm:text-base font-medium text-stone-300 tracking-wide mb-2">
+          دعوت‌نامه مراسم عزاداری
+        </p>
+
+        <h1 class="text-xl sm:text-2xl font-extrabold gold-shimmer leading-relaxed mb-9">
+          ایام شهادت امام هادی علیه‌السلام
+        </h1>
+
+        <!-- دکمه شیک و ساده مشاهده دعوت‌نامه -->
+        <button
+          id="open-invitation-btn"
+          type="button"
+          class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-l from-goldDark via-gold to-goldLight text-velvet font-bold text-base shadow-[0_8px_28px_rgba(212,175,55,0.28)] hover:brightness-110 transition active:scale-[0.98]"
+        >
+          مشاهده دعوت‌نامه
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- بدنه اصلی کارت دعوت -->
+  <main id="main-wrapper" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-3.5 py-16 sm:py-20">
+    <article class="ornate-card w-full max-w-[465px] rounded-[2rem] px-6 py-11 sm:px-9 sm:py-12 overflow-hidden">
+      <div class="ornate-inner-frame"></div>
+
+      <!-- چهار گوشواره اسلیمی طلایی کارت اصلی -->
+      <svg class="absolute top-2.5 right-2.5 w-16 h-16 sm:w-20 sm:h-20 pointer-events-none -scale-x-100" viewBox="0 0 90 90">
+        <use href="#corner-arabesque" />
+      </svg>
+      <svg class="absolute top-2.5 left-2.5 w-16 h-16 sm:w-20 sm:h-20 pointer-events-none" viewBox="0 0 90 90">
+        <use href="#corner-arabesque" />
+      </svg>
+      <svg class="absolute bottom-2.5 right-2.5 w-16 h-16 sm:w-20 sm:h-20 pointer-events-none scale-x-[-1] scale-y-[-1]" viewBox="0 0 90 90">
+        <use href="#corner-arabesque" />
+      </svg>
+      <svg class="absolute bottom-2.5 left-2.5 w-16 h-16 sm:w-20 sm:h-20 pointer-events-none -scale-y-100" viewBox="0 0 90 90">
+        <use href="#corner-arabesque" />
+      </svg>
+
+      <div class="relative z-10">
+        <!-- بخش ۱: بسم‌الله ساده با تزیین خطی طلایی و عنوان مراسم -->
+        <header class="text-center mb-7 reveal-item delay-1 flex flex-col items-center">
+          <svg class="w-44 h-5 mb-3" viewBox="0 0 220 20">
+            <use href="#gold-flourish" />
+          </svg>
+
+          <p class="font-calligraphy text-goldLight text-2xl sm:text-[26px] mb-3">
+            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+          </p>
+
+          <svg class="w-44 h-5 mb-6" viewBox="0 0 220 20">
+            <use href="#gold-flourish" />
+          </svg>
+
+          <h2 class="text-xl sm:text-[23px] font-extrabold gold-shimmer leading-snug mb-3">
+            مراسم عزاداری ایام شهادت امام هادی علیه‌السلام
+          </h2>
+
+          <p class="text-xs sm:text-sm text-stone-300 leading-7 font-light max-w-sm">
+            با عرض تسلیت ایام سوگواری حضرت امام علی النقی الهادی علیه‌السلام، از شما محبان اهل‌بیت علیهم‌السلام جهت حضور در این محفل نورانی دعوت به عمل می‌آید.
+          </p>
+        </header>
+
+        <!-- بخش ۲: سخنران، مداحان و زمان شروع -->
+        <section class="space-y-3.5 mb-6 reveal-item delay-2">
+          <!-- سخنران -->
+          <div class="glass-box rounded-2xl p-4 text-center">
+            <div class="text-xs text-gold font-medium mb-1">سخنران</div>
+            <div class="text-base sm:text-lg font-bold text-stone-100">
+              حجةالاسلام حاج جواد علم الهدی
+            </div>
+          </div>
+
+          <!-- مداحان -->
+          <div class="glass-box rounded-2xl p-4 text-center">
+            <div class="text-xs text-gold font-medium mb-1.5">مداحان</div>
+            <div class="flex items-center justify-center flex-wrap gap-x-3 gap-y-1 text-base sm:text-lg font-bold text-stone-100">
+              <span>حاج محمد بقالان</span>
+              <span class="text-gold/60 font-light">|</span>
+              <span>حاج سعید قانع</span>
+            </div>
+          </div>
+
+          <!-- زمان شروع -->
+          <div class="rounded-2xl bg-gradient-to-l from-gold/[0.11] via-gold/[0.05] to-gold/[0.11] border border-gold/35 p-4 flex items-center justify-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gold/15 border border-gold/30 flex items-center justify-center text-goldLight shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-goldLight/85 font-medium">زمان شروع مراسم</div>
+              <div class="text-base sm:text-lg font-extrabold text-goldLight">
+                ساعت ۲۰:۳۰ <span class="text-xs sm:text-sm font-medium text-stone-200">(۸ و نیم شب)</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- بخش ۳: مکان و مسیریابی هوشمند -->
+        <section class="mb-7 reveal-item delay-3">
+          <div class="glass-box rounded-2xl p-4 sm:p-5 text-center">
+            <div class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-gold/15 text-goldLight mb-2.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+
+            <div class="text-xs text-gold font-medium mb-1.5">مکان برگزاری مراسم</div>
+            <p class="text-sm sm:text-[15px] font-semibold text-stone-100 leading-7 mb-4">
+              مشهد، رضاشهر، بلوار رضوی، رضوی ۳، نبش کلانتری ۱۴
+            </p>
+
+            <!-- ۳ دکمه مسیریابی -->
+            <div class="grid grid-cols-3 gap-2 mb-2.5">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B4%D9%87%D8%AF+%D8%B1%D8%B6%D8%A7%D8%B4%D9%87%D8%B1+%D8%A8%D9%84%D9%88%D8%A7%D8%B1+%D8%B1%D8%B6%D9%88%DB%8C+%D8%B1%D8%B6%D9%88%DB%8C+3+%D9%86%D8%A8%D8%B4+%DA%A9%D9%84%D8%A7%D9%86%D8%AA%D8%B1%DB%8C+14"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="py-2.5 px-2 rounded-xl bg-velvet/90 border border-gold/35 hover:border-gold text-goldLight text-xs font-medium flex flex-col items-center justify-center gap-1 transition active:scale-95"
+              >
+                <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                </svg>
+                <span>گوگل مپ</span>
+              </a>
+
+              <a
+                href="https://neshan.org/maps/search/%D9%85%D8%B4%D9%87%D8%AF%20%D8%B1%D8%B6%D8%A7%D8%B4%D9%87%D8%B1%20%D8%A8%D9%84%D9%88%D8%A7%D8%B1%20%D8%B1%D8%B6%D9%88%DB%8C%20%D8%B1%D8%B6%D9%88%DB%8C%203%20%D9%86%D8%A8%D8%B4%20%DA%A9%D9%84%D8%A7%D9%86%D8%AA%D8%B1%DB%8C%2014"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="py-2.5 px-2 rounded-xl bg-velvet/90 border border-gold/35 hover:border-gold text-goldLight text-xs font-medium flex flex-col items-center justify-center gap-1 transition active:scale-95"
+              >
+                <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                </svg>
+                <span>نشان</span>
+              </a>
+
+              <a
+                href="https://balad.ir/search?q=%D9%85%D8%B4%D9%87%D8%AF+%D8%B1%D8%B6%D8%A7%D8%B4%D9%87%D8%B1+%D8%A8%D9%84%D9%88%D8%A7%D8%B1+%D8%B1%D8%B6%D9%88%DB%8C+%D8%B1%D8%B6%D9%88%DB%8C+3+%D9%86%D8%A8%D8%B4+%DA%A9%D9%84%D8%A7%D9%86%D8%AA%D8%B1%DB%8C+14"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="py-2.5 px-2 rounded-xl bg-velvet/90 border border-gold/35 hover:border-gold text-goldLight text-xs font-medium flex flex-col items-center justify-center gap-1 transition active:scale-95"
+              >
+                <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                </svg>
+                <span>بلد</span>
+              </a>
+            </div>
+
+            <!-- دکمه کپی آدرس -->
+            <button
+              id="copy-address-btn"
+              type="button"
+              class="w-full py-2.5 px-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-stone-200 text-xs font-medium flex items-center justify-center gap-2 transition active:scale-[0.98]"
+            >
+              <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>کپی آدرس</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- بخش ۴: حدیث تکان‌دهنده امام هادی علیه‌السلام با منبع معتبر -->
+        <section class="mb-7 reveal-item delay-4">
+          <div class="rounded-2xl bg-gradient-to-b from-gold/[0.08] via-velvetCard/75 to-velvet/95 border border-gold/35 px-5 py-6 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-velvet border border-gold/35 text-goldLight text-[11px] font-semibold mb-4">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+              <span>کلام نورانی امام هادی علیه‌السلام</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+            </div>
+
+            <p class="font-calligraphy text-goldLight text-xl sm:text-[22px] leading-[2.1] mb-4">
+              «اُذْكُرْ مَصْرَعَكَ بَيْنَ يَدَيْ أَهْلِكَ، لَا طَبِيبٌ يَمْنَعُكَ، وَلَا حَبِيبٌ يَنْفَعُكَ.»
+            </p>
+
+            <div class="w-20 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent mx-auto mb-3.5"></div>
+
+            <p class="text-xs sm:text-[13.5px] text-stone-200 leading-7 font-light mb-4">
+              به یاد آور لحظه‌ای را که در برابر خانواده‌ات بر زمین می‌افتی؛ در آن حال نه پزشکی می‌تواند مانع (مرگ) تو شود و نه دوستی به تو سودی می‌رساند.
+            </p>
+
+            <p class="text-[11px] text-gold/85 font-normal">
+              منبع: اعلام‌الدین، ص ۳۱۱ | بحارالانوار، ج ۷۵، ص ۳۷۰
+            </p>
+          </div>
+        </section>
+
+        <!-- بخش ۵: پیام پایانی و دکمه اشتراک‌گذاری -->
+        <footer class="text-center reveal-item delay-5">
+          <p class="text-xs sm:text-[13px] text-goldLight/90 font-medium leading-6 mb-5">
+            مقدم شما سوگواران و محبان اهل‌بیت علیهم‌السلام را گرامی می‌داریم
+          </p>
+
+          <button
+            id="share-btn"
+            type="button"
+            class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-l from-goldDark via-gold to-goldLight text-velvet font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg hover:brightness-110 transition active:scale-[0.98]"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+            <span>اشتراک‌گذاری دعوت‌نامه</span>
+          </button>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <!-- پیام اطلاع‌رسانی شناور (Toast) -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[90vw] text-center px-5 py-2.5 rounded-2xl bg-velvetCard/95 border border-gold/50 text-goldLight text-xs leading-6 font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3"
+  ></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         ۱. انیمیشن ذرات نورانی طلایی آرام در پس‌زمینه (Canvas)
+         ========================================================= */
+      const canvas = document.getElementById('particles-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        initParticles();
+      }
+
+      function initParticles() {
+        particles = [];
+        const count = Math.min(44, Math.floor((canvas.width * canvas.height) / 24000));
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            radius: Math.random() * 1.8 + 0.6,
+            speedY: -(Math.random() * 0.26 + 0.08),
+            speedX: (Math.random() - 0.5) * 0.16,
+            alpha: Math.random() * 0.48 + 0.15,
+            alphaDir: Math.random() > 0.5 ? 1 : -1,
+          });
+        }
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.alpha += p.alphaDir * 0.0032;
+
+          if (p.alpha >= 0.65) p.alphaDir = -1;
+          if (p.alpha <= 0.12) p.alphaDir = 1;
+
+          if (p.y < -10) {
+            p.y = canvas.height + 10;
+            p.x = Math.random() * canvas.width;
+          }
+          if (p.x < -10) p.x = canvas.width + 10;
+          if (p.x > canvas.width + 10) p.x = -10;
+
+          const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius * 3.5);
+          gradient.addColorStop(0, `rgba(243, 229, 171, ${p.alpha})`);
+          gradient.addColorStop(0.5, `rgba(212, 175, 55, ${p.alpha * 0.38})`);
+          gradient.addColorStop(1, 'rgba(212, 175, 55, 0)');
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius * 3.5, 0, Math.PI * 2);
+          ctx.fillStyle = gradient;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animateParticles);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+
+      /* =========================================================
+         ۲. سیستم پیام اطلاع‌رسانی شناور (Toast)
+         ========================================================= */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(message, duration = 3000) {
+        toastEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-3');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-3');
+        }, duration);
+      }
+
+      /* =========================================================
+         ۳. سیستم پخش صوت مداحی (madahi.mp3 + نوای آرام پشتیبان)
+         ========================================================= */
+      const madahiAudio = document.getElementById('madahiAudio');
+      const audioToggleBtn = document.getElementById('audio-toggle-btn');
+      const muteToggleBtn = document.getElementById('mute-toggle-btn');
+      const iconUnmuted = document.getElementById('icon-unmuted');
+      const iconMuted = document.getElementById('icon-muted');
+      const waveIndicator = document.getElementById('wave-indicator');
+      const audioStatusText = document.getElementById('audio-status-text');
+      const customAudioBtn = document.getElementById('custom-audio-btn');
+      const customAudioInput = document.getElementById('custom-audio-input');
+
+      let isPlaying = false;
+      let isMuted = false;
+      let usingFallbackSynth = false;
+      let audioCtx = null;
+      let masterGain = null;
+      let synthNodes = [];
+
+      // نوای بسیار آرام و حزن‌انگیز Web Audio فقط در صورتی که madahi.mp3 یافت نشود
+      function startFallbackPad() {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContextClass();
+            masterGain = audioCtx.createGain();
+            masterGain.gain.value = isMuted ? 0 : 0.045;
+            masterGain.connect(audioCtx.destination);
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          stopFallbackPad();
+
+          const freqs = [146.83, 220.0, 261.63]; // D3, A3, C4 آرام
+          freqs.forEach((f) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = f;
+            gain.gain.value = 0.25;
+            osc.connect(gain);
+            gain.connect(masterGain);
+            osc.start();
+            synthNodes.push({ osc, gain });
+          });
+
+          usingFallbackSynth = true;
+          isPlaying = true;
+          updateAudioUI();
+        } catch (err) {
+          isPlaying = false;
+          updateAudioUI();
+        }
+      }
+
+      function stopFallbackPad() {
+        synthNodes.forEach((n) => {
+          try {
+            n.osc.stop();
+            n.osc.disconnect();
+            n.gain.disconnect();
+          } catch (e) {}
+        });
+        synthNodes = [];
+      }
+
+      function updateAudioUI() {
+        if (isPlaying && !isMuted) {
+          waveIndicator.classList.add('audio-playing');
+          audioStatusText.textContent = 'در حال پخش';
+        } else if (isPlaying && isMuted) {
+          waveIndicator.classList.remove('audio-playing');
+          audioStatusText.textContent = 'بی‌صدا';
+        } else {
+          waveIndicator.classList.remove('audio-playing');
+          audioStatusText.textContent = 'پخش';
+        }
+
+        if (isMuted) {
+          iconUnmuted.classList.add('hidden');
+          iconMuted.classList.remove('hidden');
+        } else {
+          iconUnmuted.classList.remove('hidden');
+          iconMuted.classList.add('hidden');
+        }
+      }
+
+      function startPlayback() {
+        usingFallbackSynth = false;
+        stopFallbackPad();
+
+        const playPromise = madahiAudio.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              isPlaying = true;
+              updateAudioUI();
+            })
+            .catch(() => {
+              // اگر فایل madahi.mp3 در پیش‌نمایش موجود نبود، نوای آرام پشتیبان اجرا می‌شود
+              startFallbackPad();
+            });
+        }
+      }
+
+      audioToggleBtn.addEventListener('click', () => {
+        if (isPlaying) {
+          if (usingFallbackSynth) {
+            stopFallbackPad();
+          } else {
+            madahiAudio.pause();
+          }
+          isPlaying = false;
+          updateAudioUI();
+        } else {
+          startPlayback();
+        }
+      });
+
+      muteToggleBtn.addEventListener('click', () => {
+        isMuted = !isMuted;
+        madahiAudio.muted = isMuted;
+        if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime(isMuted ? 0 : 0.045, audioCtx.currentTime, 0.08);
+        }
+        updateAudioUI();
+      });
+
+      // انتخاب فایل مداحی از گوشی یا سیستم برای پیش‌نمایش فوری
+      customAudioBtn.addEventListener('click', () => {
+        customAudioInput.click();
+      });
+
+      customAudioInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        stopFallbackPad();
+        usingFallbackSynth = false;
+
+        const fileURL = URL.createObjectURL(file);
+        madahiAudio.src = fileURL;
+        madahiAudio.muted = isMuted;
+
+        madahiAudio
+          .play()
+          .then(() => {
+            isPlaying = true;
+            updateAudioUI();
+            showToast('فایل مداحی انتخاب‌شده در حال پخش است');
+          })
+          .catch(() => {
+            showToast('برای پخش، دکمه پخش را لمس کنید');
+          });
+      });
+
+      /* =========================================================
+         ۴. باز کردن صفحه ورود و نمایش کارت اصلی
+         ========================================================= */
+      const welcomeOverlay = document.getElementById('welcome-overlay');
+      const openBtn = document.getElementById('open-invitation-btn');
+      const mainWrapper = document.getElementById('main-wrapper');
+      const audioControls = document.getElementById('audio-controls');
+
+      openBtn.addEventListener('click', () => {
+        welcomeOverlay.classList.add('hidden-overlay');
+        mainWrapper.classList.add('card-opened');
+        audioControls.classList.remove('opacity-0', 'pointer-events-none');
+        audioControls.classList.add('opacity-100');
+
+        startPlayback();
+      });
+
+      /* =========================================================
+         ۵. کپی آدرس و اشتراک‌گذاری هوشمند
+         ========================================================= */
+      function copyTextToClipboard(text, successMsg) {
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = text;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showToast(successMsg);
+        } catch (err) {
+          showToast('خطا در کپی کردن متن');
+        }
+      }
+
+      const fullAddress = 'مشهد، رضاشهر، بلوار رضوی، رضوی ۳، نبش کلانتری ۱۴';
+      const copyAddressBtn = document.getElementById('copy-address-btn');
+
+      copyAddressBtn.addEventListener('click', () => {
+        copyTextToClipboard(fullAddress, 'آدرس مراسم کپی شد');
+      });
+
+      const shareBtn = document.getElementById('share-btn');
+      shareBtn.addEventListener('click', async () => {
+        const shareData = {
+          title: 'دعوت‌نامه مراسم عزاداری ایام شهادت امام هادی علیه‌السلام',
+          text:
+            'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n' +
+            'مراسم عزاداری ایام شهادت امام هادی علیه‌السلام\n' +
+            'سخنران: حجةالاسلام حاج جواد علم الهدی\n' +
+            'مداحان: حاج محمد بقالان | حاج سعید قانع\n' +
+            'زمان شروع: ساعت ۲۰:۳۰ (۸ و نیم شب)\n' +
+            'مکان: ' + fullAddress,
+          url: window.location.href,
+        };
+
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+          } catch (err) {
+            // کاربر پنجره اشتراک‌گذاری را بسته است
+          }
+        } else {
+          copyTextToClipboard(shareData.text + '\n' + shareData.url, 'لینک و متن دعوت‌نامه کپی شد');
+        }
+      });
+
+      window.onload = function () {
+        resizeCanvas();
+        animateParticles();
+      };
+    })();
+  </script>
+</body>
+</html>
